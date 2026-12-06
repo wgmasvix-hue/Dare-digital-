@@ -75,6 +75,7 @@ const OpenAccessBooks     = lazy(() => import('./pages/OpenAccessBooks'));
 const LocalResearch       = lazy(() => import('./pages/LocalResearch'));
 const ResearchDetail      = lazy(() => import('./pages/ResearchDetail'));
 const GlobalRepositories  = lazy(() => import('./pages/GlobalRepositories'));
+const OpenData            = lazy(() => import('./pages/OpenData'));
 
 // Tools & institutional
 const TeacherTools        = lazy(() => import('./pages/TeacherTools'));
@@ -160,6 +161,7 @@ createRoot(rootElement).render(
                   <Route path="/research/:id"   element={<ResearchDetail />} />
                   <Route path="/advanced-search" element={<AdvancedSearch />} />
                   <Route path="/global-repos"   element={<GlobalRepositories />} />
+                  <Route path="/open-data"     element={<OpenData />} />
 
                   {/* Tools */}
                   <Route path="/teacher-tools"    element={<TeacherTools />} />

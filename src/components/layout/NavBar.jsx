@@ -16,6 +16,7 @@ const PRIMARY_LINKS = [
   { to: '/open-books', label: '1M+ Books', Icon: Globe,       cls: 'text-teal-500' },
   { to: '/tutor',      label: 'AI Tutor',  Icon: Sparkles,    cls: 'text-amber-500' },
   { to: '/research',   label: 'Research',  Icon: FlaskConical },
+  { to: '/open-data',  label: 'Open Data', Icon: Database, cls: 'text-emerald-600' },
 ];
 
 const MORE_LINKS = [
