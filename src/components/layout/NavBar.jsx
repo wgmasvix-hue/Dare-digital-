@@ -26,7 +26,7 @@ const MORE_LINKS = [
   { to: '/ai-textbooks', label: 'AI Textbooks', Icon: BrainCircuit, cls: 'text-violet-500' },
   { to: '/openstax', label: 'OpenStax', Icon: BookMarked, cls: 'text-teal-500' },
   { to: '/gutenberg', label: 'Gutenberg Books', Icon: BookMarked, cls: 'text-amber-500' },
-  { to: '/open-data', label: 'Open Data', Icon: Database, cls: 'text-emerald-500' },
+  { to: '/dspace', label: 'DSpace Integration', Icon: Database, cls: 'text-emerald-500' },
   { to: '/teacher-tools', label: 'Teaching Tools', Icon: ClipboardCheck, cls: 'text-emerald-500' },
   { to: '/vocational-tools', label: 'Vocational Skills', Icon: GraduationCap, cls: 'text-indigo-500' },
   { to: '/for-institutions', label: 'For Institutions', Icon: Building2, cls: 'text-slate-500' },
