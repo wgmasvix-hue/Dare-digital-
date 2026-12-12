@@ -4,7 +4,8 @@ import { motion, AnimatePresence } from 'motion/react';
 import {
   Menu, X, User, ChevronDown, LogOut, History, Settings,
   LayoutDashboard, Trophy, Search, Sparkles, Library,
-  FlaskConical, Zap, Database, Globe, ClipboardCheck, MoreHorizontal
+  FlaskConical, Zap, Database, Globe, ClipboardCheck, MoreHorizontal,
+  BookMarked, FileText, Building2, GraduationCap, BrainCircuit
 } from 'lucide-react';
 import { useAuth } from '../../hooks/useAuth';
 import { useGamification } from '../../context/GamificationContext';
@@ -20,9 +21,16 @@ const PRIMARY_LINKS = [
 ];
 
 const MORE_LINKS = [
-  { to: '/dspace-explorer', label: 'Repository',     Icon: Database,       cls: 'text-slate-400' },
-  { to: '/advanced-search', label: 'Research DB',    Icon: Search,         special: true },
-  { to: '/teacher-tools',   label: 'Lesson Planner', Icon: ClipboardCheck, cls: 'text-emerald-500' },
+  { to: '/advanced-search', label: 'Advanced Search', Icon: Search, special: true },
+  { to: '/global-repos', label: 'Global Repositories', Icon: Globe, cls: 'text-sky-500' },
+  { to: '/ai-textbooks', label: 'AI Textbooks', Icon: BrainCircuit, cls: 'text-violet-500' },
+  { to: '/openstax', label: 'OpenStax', Icon: BookMarked, cls: 'text-teal-500' },
+  { to: '/gutenberg', label: 'Gutenberg Books', Icon: BookMarked, cls: 'text-amber-500' },
+  { to: '/open-data', label: 'Open Data', Icon: Database, cls: 'text-emerald-500' },
+  { to: '/teacher-tools', label: 'Teaching Tools', Icon: ClipboardCheck, cls: 'text-emerald-500' },
+  { to: '/vocational-tools', label: 'Vocational Skills', Icon: GraduationCap, cls: 'text-indigo-500' },
+  { to: '/for-institutions', label: 'For Institutions', Icon: Building2, cls: 'text-slate-500' },
+  { to: '/dspace-explorer', label: 'Institutional Repository', Icon: Database, cls: 'text-slate-400' },
 ];
 
 const ALL_MOBILE_LINKS = [...PRIMARY_LINKS, ...MORE_LINKS];
