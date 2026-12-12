@@ -1,5 +1,4 @@
 import { DARA_SYSTEM_PROMPT } from "../lib/daraSystemPrompt";
-import { supabase } from "../lib/supabase";
 
 /**
  * Truncate text to avoid token limits
@@ -11,18 +10,29 @@ const truncateText = (text: string, maxLength = 30000) => {
 };
 
 const callGemini = async (contents: unknown, config: Record<string, unknown> = {}) => {
-  // Use Supabase Edge Function for portability (Webzim compatible)
-  const { data, error } = await supabase.functions.invoke('dara-ai', {
-    body: {
-      message: typeof contents === 'string' ? contents : JSON.stringify(contents),
+  // DARA runs through a Vercel serverless endpoint. It must not depend on
+  // Supabase being configured because AI access is a separate backend service.
+  const response = await fetch('/api/edge-function/dara-ai', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      message: typeof contents === 'string' ? contents : contents,
       context: config.systemInstruction || DARA_SYSTEM_PROMPT,
-      provider: 'gemini',
-      model: config.model
-    }
+      provider: config.provider || 'auto',
+      model: config.model,
+      responseMimeType: config.responseMimeType,
+      temperature: config.temperature,
+    }),
   });
 
-  if (error) throw error;
-  return { text: data.reply };
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    throw new Error(data.error || `DARA AI request failed (HTTP ${response.status})`);
+  }
+  if (typeof data.reply !== 'string' || !data.reply.trim()) {
+    throw new Error('DARA AI returned an empty response. Please try again.');
+  }
+  return { text: data.reply, provider: data.provider };
 };
 
 export const geminiService = {
